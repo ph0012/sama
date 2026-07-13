@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f4938">
+  <title>SAMA | Secretaria de Agricultura</title>
+  <link rel="icon" href="assets/brasao-osvaldo-cruz.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/brasao-osvaldo-cruz.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/brasao-osvaldo-cruz.jpg" alt="">
+        <div><strong>SAMA</strong><span>Osvaldo Cruz</span></div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="dashboard"><span aria-hidden="true">▦</span> Painel</button>
+        <button class="nav-item" data-view="demandas"><span aria-hidden="true">☑</span> Demandas</button>
+        <button class="nav-item" data-view="produtores"><span aria-hidden="true">♙</span> Produtores</button>
+        <button class="nav-item" data-view="urucum"><span aria-hidden="true">✿</span> Urucum</button>
+        <button class="nav-item" data-view="agenda"><span aria-hidden="true">□</span> Agenda</button>
+        <button class="nav-item" data-view="documentos"><span aria-hidden="true">▤</span> Documentos</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Secretaria Municipal de Agricultura</span>
+        <small id="storageStatus">Conectando ao armazenamento...</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1 id="pageTitle">Painel de trabalho</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="global-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="globalSearch" type="search" placeholder="Buscar produtor ou demanda" autocomplete="off">
+          </label>
+          <button class="btn btn-primary" id="newDemandBtn"><span aria-hidden="true">＋</span> Nova demanda</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="metrics" id="metrics"></div>
+
+        <div class="dashboard-grid">
+          <section class="panel panel-wide">
+            <div class="panel-header">
+              <div><h2>Demandas prioritárias</h2><p>Prazos próximos e serviços em atraso</p></div>
+              <button class="text-button" data-go="demandas">Ver todas →</button>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Demanda</th><th>Produtor</th><th>Prazo</th><th>Prioridade</th><th>Situação</th></tr></thead>
+              <tbody id="priorityDemandRows"></tbody>
+            </table></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header"><div><h2>Próximas visitas</h2><p>Agenda técnica</p></div></div>
+            <div class="visit-list" id="nextVisits"></div>
+            <button class="btn btn-secondary full-width" id="newVisitBtn">＋ Agendar visita</button>
+          </section>
+
+          <section class="panel panel-wide">
+            <div class="panel-header"><div><h2>Distribuição dos atendimentos</h2><p>Demandas por categoria</p></div></div>
+            <div class="category-chart" id="categoryChart"></div>
+          </section>
+
+          <section class="panel quick-actions">
+            <div class="panel-header"><div><h2>Acesso rápido</h2><p>Rotinas frequentes</p></div></div>
+            <button data-action="producer">Cadastrar produtor <span>→</span></button>
+            <button data-action="visit">Agendar visita técnica <span>→</span></button>
+            <button data-action="report">Gerar documento <span>→</span></button>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="demandasView">
+        <div class="section-toolbar">
+          <div class="filter-group" id="demandFilters">
+            <button class="filter active" data-filter="todas">Todas</button>
+            <button class="filter" data-filter="Aberta">Abertas</button>
+            <button class="filter" data-filter="Em andamento">Em andamento</button>
+            <button class="filter" data-filter="Concluída">Concluídas</button>
+            <button class="filter" data-filter="atrasadas">Atrasadas</button>
+          </div>
+          <select id="categoryFilter" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+        </div>
+        <section class="panel">
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Protocolo</th><th>Serviço</th><th>Solicitante</th><th>Localidade</th><th>Entrada</th><th>Prazo</th><th>Situação</th><th></th></tr></thead>
+            <tbody id="demandRows"></tbody>
+          </table></div>
+          <div class="empty-state hidden" id="demandEmpty"><strong>Nenhuma demanda encontrada</strong><span>Ajuste os filtros ou registre um novo atendimento.</span></div>
+        </section>
+      </section>
+
+      <section class="view" id="produtoresView">
+        <div class="section-toolbar">
+          <label class="inline-search"><span aria-hidden="true">⌕</span><input id="producerSearch" type="search" placeholder="Nome, CPF ou propriedade"></label>
+          <button class="btn btn-primary" id="newProducerBtn">＋ Novo produtor</button>
+        </div>
+        <section class="panel">
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Produtor</th><th>Contato</th><th>Propriedade</th><th>Localidade</th><th>Área</th><th>Atividades</th><th></th></tr></thead>
+            <tbody id="producerRows"></tbody>
+          </table></div>
+          <div class="empty-state hidden" id="producerEmpty"><strong>Nenhum produtor encontrado</strong><span>Cadastre o primeiro produtor rural.</span></div>
+        </section>
+      </section>
+
+      <section class="view" id="urucumView">
+        <div class="program-context">
+          <div><span>Programa municipal</span><strong>Produção de mudas de urucum</strong></div>
+          <p>Prefeitura de Osvaldo Cruz · Unidade Prisional</p>
+        </div>
+        <div class="metrics" id="urucumMetrics"></div>
+
+        <div class="program-sections">
+          <section class="panel">
+            <div class="panel-header">
+              <div><h2>Produtores participantes</h2><p>Adesão e área destinada ao programa</p></div>
+              <button class="btn btn-primary" id="newUrucumParticipant">＋ Adicionar participante</button>
+            </div>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>Produtor</th><th>Propriedade</th><th>Entrada</th><th>Área de urucum</th><th>Mudas doadas</th><th>Situação</th><th>Observações</th><th></th></tr></thead>
+              <tbody id="urucumParticipantRows"></tbody>
+            </table></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div><h2>Insumos fornecidos</h2><p>Materiais destinados à produção das mudas</p></div>
+              <button class="btn btn-primary" id="newUrucumInput">＋ Registrar insumo</button>
+            </div>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>Data</th><th>Insumo</th><th>Quantidade</th><th>Destino</th><th>Observações</th><th></th></tr></thead>
+              <tbody id="urucumInputRows"></tbody>
+            </table></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div><h2>Produção de mudas</h2><p>Lotes produzidos pelos reeducandos</p></div>
+              <button class="btn btn-primary" id="newUrucumProduction">＋ Registrar produção</button>
+            </div>
+            <div class="table-wrap"><table class="data-table">
+              <thead><tr><th>Data</th><th>Lote ou etapa</th><th>Produzidas</th><th>Entregues</th><th>Disponíveis</th><th>Responsável</th><th></th></tr></thead>
+              <tbody id="urucumProductionRows"></tbody>
+            </table></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="agendaView">
+        <div class="agenda-header">
+          <div class="month-control"><button class="icon-button" id="prevMonth" title="Mês anterior">‹</button><strong id="monthLabel"></strong><button class="icon-button" id="nextMonth" title="Próximo mês">›</button></div>
+          <button class="btn btn-primary" id="agendaNewVisit">＋ Nova visita</button>
+        </div>
+        <div class="agenda-layout">
+          <section class="panel calendar-panel"><div class="calendar" id="calendar"></div></section>
+          <section class="panel"><div class="panel-header"><div><h2 id="selectedDateTitle">Compromissos</h2><p id="selectedDateSubtitle"></p></div></div><div class="visit-list" id="dayVisits"></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="documentosView">
+        <section class="panel document-builder">
+          <div class="panel-header">
+            <div><h2>Gerar documento do Word</h2><p>Documentos preenchidos com os dados cadastrados no SAMA</p></div>
+          </div>
+          <div class="document-form-grid">
+            <label class="form-field full">Modelo de documento
+              <select id="documentTemplate">
+                <option value="dfd">Documento de Formalização de Demanda (DFD)</option>
+              </select>
+            </label>
+            <label class="form-field full">Objetivo
+              <textarea id="dfdObjective" placeholder="Descreva o objeto ou a aquisição solicitada"></textarea>
+            </label>
+            <label class="form-field">Setor ou unidade requisitante
+              <input type="text" id="dfdSector" value="SECRETARIA DE AGRICULTURA E MEIO AMBIENTE">
+            </label>
+            <label class="form-field">Responsável pela demanda
+              <input type="text" id="documentResponsible" placeholder="Nome completo do responsável">
+            </label>
+            <label class="form-field">Cargo ou função
+              <input type="text" id="dfdRole" placeholder="Cargo do responsável">
+            </label>
+            <label class="form-field">Recurso a ser utilizado
+              <select id="dfdResource"><option value="Tesouro">Tesouro</option><option value="Estadual">Estadual</option><option value="Federal">Federal</option></select>
+            </label>
+            <label class="form-field">Data do documento
+              <input type="date" id="documentDate">
+            </label>
+            <label class="form-field full">Justificativa
+              <textarea id="dfdJustification" placeholder="Informe a necessidade e a finalidade da contratação ou aquisição"></textarea>
+            </label>
+          </div>
+          <div class="document-actions">
+            <button class="btn btn-primary" id="generateWord">Gerar DFD no Word</button>
+          </div>
+        </section>
+
+        <div class="backup-actions no-print"><button class="btn btn-secondary" id="exportJson">Exportar cópia de segurança</button><button class="btn btn-secondary" id="exportCsv">Exportar planilha CSV</button><label class="btn btn-secondary file-button">Importar cópia<input type="file" id="importJson" accept="application/json"></label></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow"></p><h2 id="modalTitle"></h2></div><button class="icon-button" id="closeModal" title="Fechar">×</button></div>
+      <form id="modalForm"><div class="form-grid" id="modalFields"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancelar</button><button type="submit" class="btn btn-primary" id="saveModal">Salvar</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Os dados do SAMA são armazenados nesta pasta.
+
+O arquivo sama-dados.json será criado automaticamente ao abrir o programa
+pelo atalho. Não edite esse arquivo manualmente enquanto o programa estiver
+aberto. Para cópias de segurança, use a opção disponível em Relatórios.
